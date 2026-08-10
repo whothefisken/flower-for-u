@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Flower For You ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #2b1055, #0a0118);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+      color: #fff;
+    }
+
+    /* Floating Hearts Background */
+    #particle-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart-particle {
+      position: absolute;
+      color: rgba(255, 105, 180, 0.6);
+      font-size: 1.2rem;
+      animation: floatUp 6s linear infinite;
+      bottom: -20px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-105vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Flower Layout */
+    .flower-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .flower {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      animation: bloom 2s ease-out forwards, gentleSway 4s ease-in-out infinite alternate 2s;
+      transform-origin: center bottom;
+    }
+
+    .center {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle, #ffe100, #f39c12);
+      border-radius: 50%;
+      top: 48px;
+      left: 48px;
+      z-index: 10;
+      box-shadow: 0 0 20px rgba(255, 225, 0, 0.8);
+    }
+
+    .petal {
+      position: absolute;
+      width: 44px;
+      height: 80px;
+      background: linear-gradient(to top, #ff2a75, #ff758c);
+      border-radius: 40px 40px 0 0;
+      top: 10px;
+      left: 48px;
+      transform-origin: bottom center;
+      box-shadow: 0 0 10px rgba(255, 42, 117, 0.4);
+    }
+
+    /* Petal Orientations */
+    .p1 { transform: rotate(0deg); }
+    .p2 { transform: rotate(45deg); }
+    .p3 { transform: rotate(90deg); }
+    .p4 { transform: rotate(135deg); }
+    .p5 { transform: rotate(180deg); }
+    .p6 { transform: rotate(225deg); }
+    .p7 { transform: rotate(270deg); }
+    .p8 { transform: rotate(315deg); }
+
+    .stem {
+      width: 8px;
+      height: 160px;
+      background: linear-gradient(to right, #2ecc71, #27ae60);
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+    }
+
+    .leaf {
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      background: #27ae60;
+      border-radius: 20px 0 20px 0;
+      top: 220px;
+    }
+
+    .leaf.left {
+      left: -32px;
+      transform: rotate(-25deg);
+    }
+
+    .leaf.right {
+      right: -32px;
+      transform: scaleX(-1) rotate(-25deg);
+    }
+
+    /* Text Container */
+    .message-box {
+      margin-top: 35px;
+      z-index: 2;
+      text-align: center;
+      min-height: 40px;
+    }
+
+    #typing-text {
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #ffb6c1;
+      text-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
+    }
+
+    /* Animations */
+    @keyframes bloom {
+      0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-3deg); }
+      100% { transform: rotate(3deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background particles -->
+  <div id="particle-container"></div>
+
+  <!-- Interactive Flower -->
+  <div class="flower-container">
+    <div class="flower">
+      <div class="center"></div>
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="petal p4"></div>
+      <div class="petal p5"></div>
+      <div class="petal p6"></div>
+      <div class="petal p7"></div>
+      <div class="petal p8"></div>
+    </div>
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+  </div>
+
+  <!-- Animated Greeting -->
+  <div class="message-box">
+    <h1 id="typing-text"></h1>
+  </div>
+
+  <script>
+    // 1. Typing Effect for Personal Message
+    const message = "Just a little flower for you cutie... ❤️";
+    const typingElement = document.getElementById("typing-text");
+    let index = 0;
+
+    function typeWriter() {
+      if (index < message.length) {
+        typingElement.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 80); // Speed of typing
+      }
+    }
+
+    // Start typing after flower bloom animation completes
+    setTimeout(typeWriter, 1200);
+
+    // 2. Floating Hearts Particle Generator
+    const particleContainer = document.getElementById("particle-container");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart-particle");
+      heart.innerHTML = "💖";
+      
+      // Randomize initial position and size
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s"; // Between 4s and 7s
+      heart.style.fontSize = Math.random() * 15 + 10 + "px"; // Between 10px and 25px
+      
+      particleContainer.appendChild(heart);
+
+      // Remove heart after animation finishes to prevent memory leak
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    // Spawn a new heart every 400ms
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
